@@ -23,7 +23,7 @@ When an alert rule is evaluated, the `Evaluate` method is called. Each alert rul
 
 Data frames are the intermediate representation of data between a datasource and Grafana. The datasource plugin is responsible for querying the datasource, and transforming the result into series of data frames for Grafana.
 
-A data frame is a columnar-orientated table structure, which means it stores data by column rather than by row. Each frame has an name (which appears to be optional, as it is not set in Prometheus) and zero or more fields, each containing a name, a type (i.e. time.Time, []*float64), and a length representing the number of rows.
+A data frame is a columnar-orientated table structure, which means it stores data by column rather than by row. Each frame has an name (which appears to be optional, as it is not set in Prometheus) and zero or more fields, each containing a name, a type (i.e. `time.Time`, `[]*float64`), and a length representing the number of rows.
 
 A data frame can take one of a number of different logical kinds such [`Time series`](https://github.com/grafana/grafana-plugin-sdk-go/blob/main/data/contract_docs/timeseries.md), [`Numeric`](https://github.com/grafana/grafana-plugin-sdk-go/blob/main/data/contract_docs/numeric.md) and [`Heatmap`](https://github.com/grafana/grafana-plugin-sdk-go/blob/main/data/contract_docs/heatmap.md); and each logical kind can be in a number of different formats such as `Wide`, `Long` and `Multi`.
 
