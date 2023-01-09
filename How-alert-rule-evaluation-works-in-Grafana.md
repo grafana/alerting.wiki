@@ -29,7 +29,9 @@ A data frame can take one of a number of different logical kinds such [`Time ser
 
 A data type definition, or data type declaration, represents both the kind and the format. For example, `TimeSeriesWide` has a kind `Time series` and format `Wide`.
 
-### Examples
+## Examples
+
+### Prometheus
 
 The following is an example of a `TimeSeriesWide` and `NumericWide` for a single time series with a single value:
 
@@ -96,6 +98,8 @@ The following is an example of a `TimeSeriesWide` and `NumericWide` for two time
 			Name: B, Type: []*float64, Rows: 1
 				5.000000
 
+### PostgreSQL
+
 The following is an example of a `TimeSeriesWide` and `NumericWide` for a PostgreSQL table with two columns `value` and `ts`:
 
 	Data frames for Ref ID: B, num frames: 1
@@ -114,3 +118,37 @@ The following is an example of a `TimeSeriesWide` and `NumericWide` for a Postgr
 				1.000000
 				1.000000
 				1.000000
+
+The following is an example of a `TimeSeriesWide` and `NumericWide` for a PostgreSQL table with three columns: `host`, `value` and `ts`; containing two rows with different timestamps:
+
+	SELECT * FROM test;
+	 host | value |             ts
+	------+-------+----------------------------
+	 foo  |     1 | 2023-01-09 16:39:17.722849
+	 bar  |     1 | 2023-01-09 16:39:20.90213
+	(2 rows)
+
+You can see here that missing timestamps for `foo` and `bar` have been replaced with `nil`: 
+
+	Data frames for Ref ID: B, num frames: 2
+		Fields for frame: 0, num fields: 1
+			Name: B, Type: []*float64, Rows: 1
+				0.000000
+		Fields for frame: 1, num fields: 1
+			Name: B, Type: []*float64, Rows: 1
+				0.000000
+	Data frames for Ref ID: A, num frames: 2
+		Fields for frame: 0, num fields: 2
+			Name: Time, Type: []time.Time, Rows: 2
+				2023-01-09 16:39:17.722849 +0000 +0000
+				2023-01-09 16:39:20.90213 +0000 +0000
+			Name: value, Type: []*float64, Rows: 2
+				nil
+				1.000000
+		Fields for frame: 1, num fields: 2
+			Name: Time, Type: []time.Time, Rows: 2
+				2023-01-09 16:39:17.722849 +0000 +0000
+				2023-01-09 16:39:20.90213 +0000 +0000
+			Name: value, Type: []*float64, Rows: 2
+				1.000000
+				nil
