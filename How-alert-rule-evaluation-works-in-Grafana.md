@@ -17,7 +17,7 @@ Evaluation starts in the eval package, and can be found in `pkg/services/ngalert
 1. `EvaluateRaw`, which returns the raw data frames from the expression service
 2. `Evaluate`, which separates the raw data frames from `EvaluateRaw` into data frames for the condition, data frames for individual queries and expressions, and an error
 
-When an alert rule is evaluated, the `Evaluate` method is called. Each alert rule has its own instance of `conditionEvaluator` which contains the data pipeline, a reference to the expression service, the condition, and a timeout. The value returned is a slice of results; each containing the data frames, values, and state of an instance; with an instance being a distinct label set. This slice of results is then passed to the state manager, where for each instance its state is determined (firing, normal, etc) and an alert is either sent or resolved in the Alertmanager.
+When an alert rule is evaluated, the `Evaluate` method is called. Each alert rule has its own instance of `conditionEvaluator` which contains the data pipeline, a reference to the expression service, the condition, and a timeout. The value returned is a slice of results; each containing the data frames, values, and state of an instance, with an instance being a distinct label set. This slice of results is then passed to the state manager, where for each instance its state is determined (firing, normal, etc) and an alert is either sent or resolved in the Alertmanager.
 
 # What do data frames look it?
 
@@ -152,3 +152,9 @@ You can see here that missing timestamps for `foo` and `bar` have been replaced 
 			Name: value, Type: []*float64, Rows: 2
 				1.000000
 				nil
+
+# How does state management work?
+
+The state manager accepts results from `Evaluate` via `ProcessEvalResults`. This method iterates over each result in the slice containing the data frames, values, and state of an instance, with an instance being a distinct label set, and calls `setNextState`. The `setNextState` method either creates a new state, or updates the existing state for the instance, appending the result to the list of past results for this instance. It then uses the information it has from the previous evaluation to decide if the state is `Normal`, `Alerting`, `Pending`, `NoData` or `Error`. Here an optional screenshot can also be taken, and both custom annotations and labels are expanded.
+
+For each state that is `Alerting`, `NoData`, `Error` or resolved, an alert is created and sent to the Alertmanager.
