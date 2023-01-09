@@ -98,19 +98,19 @@ The following is an example of a `TimeSeriesWide` and `NumericWide` for two time
 
 The following is an example of a `TimeSeriesWide` and `NumericWide` for a PostgreSQL table with two columns `value` and `ts`:
 
-Data frames for Ref ID: B, num frames: 1
-	Fields for frame: 0, num fields: 1
-		Name: B, Type: []*float64, Rows: 1
-			1.000000
-Data frames for Ref ID: A, num frames: 1
-	Fields for frame: 0, num fields: 2
-		Name: ts, Type: []time.Time, Rows: 4
-			2023-01-09 16:22:54.055134 +0000 +0000
-			2023-01-09 16:23:03.385304 +0000 +0000
-			2023-01-09 16:23:06.971062 +0000 +0000
-			2023-01-09 16:23:09.340637 +0000 +0000
-		Name: value, Type: []*float64, Rows: 4
-			1.000000
-			1.000000
-			1.000000
-			1.000000
+	Data frames for Ref ID: B, num frames: 1
+		Fields for frame: 0, num fields: 1
+			Name: B, Type: []*float64, Rows: 1
+				1.000000
+	Data frames for Ref ID: A, num frames: 1
+		Fields for frame: 0, num fields: 2
+			Name: ts, Type: []time.Time, Rows: 4
+				2023-01-09 16:22:54.055134 +0000 +0000
+				2023-01-09 16:23:03.385304 +0000 +0000
+				2023-01-09 16:23:06.971062 +0000 +0000
+				2023-01-09 16:23:09.340637 +0000 +0000
+			Name: value, Type: []*float64, Rows: 4
+				1.000000
+				1.000000
+				1.000000
+				1.000000
