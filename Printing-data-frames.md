@@ -1,5 +1,3 @@
-# Printing data frames
-
 You can print data frames with the following function:
 
 ```go
